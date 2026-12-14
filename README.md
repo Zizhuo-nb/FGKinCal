@@ -137,3 +137,12 @@ FGKinCal was developed as part of a 2026 master’s thesis at the Institute of G
 ## License
 
 See [LICENSE](LICENSE) for the software license.
+
+## Acknowledgements
+
+This project builds upon KinScanCal, originally developed by
+Felix Esser, Phillip Umbach, and Emili Sorsa.
+
+The continuous-time factor graph-based extrinsic calibration
+framework was developed by Zizhuo Zhang as part of his
+master's thesis at the University of Bonn.
