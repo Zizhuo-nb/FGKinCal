@@ -1,0 +1,57 @@
+{
+    "IntervalConfig": {
+        "windowsize": 0.70,
+        "stepsize": 0.70
+    },
+    "ICPConfig": {
+        "maxiterations": 50,
+        "convergence_threshold": 1e-5,
+        "Voxelization": {
+            "plant_use": true,
+            "ground_use": true,
+            "plant_voxelsize": 0.01,
+            "ground_voxelsize": 0.04
+        },
+        "Matching": {
+            "maxdist": 0.06
+        },
+        "Normals": {
+            "radius": 0.01,
+            "minpoints": 10,
+            "maxpoints": 1000
+        },
+        "Rejection": {
+            "normalangle": {
+                "use": true,
+                "maxangle": 40
+            },
+            "roughness": {
+                "use": true,
+                "max_roughness": 0.005
+            },
+            "MAD": {
+                "use": true
+            }
+        }
+    },
+    "GeorefConfig": {
+        "globaloffset": {
+            "x": 356743,
+            "y": 5608006,
+            "z": 0
+        }
+    },
+
+    "SplineOptmizerConfig":{
+
+        "Segmentation":{
+            "use": true,
+            "SloopSmooth": false,
+            "cloth_resolution": 0.03,
+            "CSFThreshould": 0.05,
+            "rigidness": 2
+        },
+        "continuity": true,
+        "boundary_control": true
+    }
+}
