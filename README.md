@@ -6,7 +6,21 @@ When a field robot crosses uneven ground, its frame can flex. The two scanners m
 
 Given a robot trajectory and an initial static calibration, FGKinCal jointly estimates six-degree-of-freedom corrections for both scanners. It optimizes the coefficients of piecewise cubic functions directly in a GTSAM factor graph. The supplied robot trajectory stays fixed.
 
-[Quick start](#quick-start) · [Method](#method) · [Results](#results)
+[Quick start](#quick-start) · [Method](#method) · [Results](#results) · [References](#references)
+
+## Robot and scanner geometry
+
+![The field robot viewed through the scanner frame and from outside](assets/platform.png)
+
+*The two profile scanners face inward across the crop row. The photographs show the scanner frame (left) and the complete platform (right). Source: master’s thesis, Fig. 4.2.*
+
+[Esser et al. (2023)](https://doi.org/10.1109/MRA.2023.3321402) describe the robot and its sensing system. [Esser et al. (2024)](https://doi.org/10.1109/ICRA57147.2024.10610208) describe the static system calibration that establishes the initial scanner poses.
+
+| Front view | Oblique view |
+| :---: | :---: |
+| ![Front view showing changes in the angle between the two scan planes](assets/front.gif) | ![Oblique view showing the wheels following different terrain profiles](assets/oblique.gif) |
+
+*These animations illustrate how uneven wheel tracks can flex the frame and change the scanner poses. The motion is schematic. It does not represent measured deformation.*
 
 ## Quick start
 
@@ -44,7 +58,6 @@ working_space/
             │   └── LP_LMI_P151_230821_r.bin
             ├── 02_trajectory/
             │   └── TR_P151_230821_r.trj
-            |   └── TR_P151_230821_l.trj
             └── 03_calibration/
                 ├── system_config_lmi_l.xml
                 └── system_config_lmi_r.xml
@@ -89,9 +102,15 @@ The graph combines three types of factors.
 
 Joint optimization lets observations on either side of a window boundary influence the fitted curves. The estimated corrections can then be evaluated at individual profile timestamps.
 
+[Glira et al. (2016)](https://doi.org/10.14358/PERS.82.12.945) used natural cubic splines to model time-dependent trajectory errors in UAV laser scanning. FGKinCal applies a related idea to a different quantity. It holds the body trajectory fixed and estimates the changing scanner-to-body transformations.
+
 ## Results
 
-The University of Bonn master’s thesis evaluated FGKinCal on **21 FieldPheno4D recordings** covering seven plots and three acquisition dates. For each recording, the evaluation measured the standard deviation of M3C2 distances between the left and right reconstructions. The table gives the equally weighted mean of those standard deviations in millimeters. **Lower values indicate closer agreement.**
+![Two sets of plant cross sections comparing static calibration, KinScanCal and FGKinCal](assets/comparison.png)
+
+*Read each group of three columns from left to right — static calibration, KinScanCal, FGKinCal. Green points come from the left scanner and orange points from the right. The gap between the two colors is particularly visible along the curved leaves in the right-hand group. Source: master’s thesis, Fig. 5.9.*
+
+The University of Bonn master’s thesis evaluated FGKinCal on **21 FieldPheno4D recordings** covering seven plots, with three acquisitions per plot. For each recording, the evaluation measured the standard deviation of M3C2 distances between the left and right reconstructions. The table gives the equally weighted mean of those standard deviations in millimeters. **Lower values indicate closer agreement.**
 
 | Point clouds | Static calibration | KinScanCal | FGKinCal | Reduction vs. static |
 | --- | ---: | ---: | ---: | ---: |
@@ -108,6 +127,12 @@ FGKinCal was developed as part of a 2026 master’s thesis at the Institute of G
 
 - **Dataset** — Felix Esser, Lasse Klingbeil and Heiner Kuhlmann. *FieldPheno4D* (2026).
 - **Baseline** — Felix Esser, Phillip Umbach and Emili Sorsa. *KinScanCal: Kinematic Scanner Mounting Calibration for High-Consistent 3D Plant Reconstruction* (2025).
+
+## References
+
+1. **Robot platform** — Felix Esser, Radu Alexandru Rosu, André Cornelißen, Lasse Klingbeil, Heiner Kuhlmann and Sven Behnke (2023). [Field Robot for High-Throughput and High-Resolution 3D Plant Phenotyping: Towards Efficient and Sustainable Crop Production](https://doi.org/10.1109/MRA.2023.3321402). *IEEE Robotics & Automation Magazine*, 30(4), 20–29.
+2. **Static calibration** — Felix Esser, Gereon Tombrink, André Cornelißen, Lasse Klingbeil and Heiner Kuhlmann (2024). [System Calibration of a Field Phenotyping Robot with Multiple High-Precision Profile Laser Scanners](https://doi.org/10.1109/ICRA57147.2024.10610208). *IEEE International Conference on Robotics and Automation (ICRA)*, 8471–8477.
+3. **Spline trajectory correction** — Philipp Glira, Norbert Pfeifer and Gottfried Mandlburger (2016). [Rigorous Strip Adjustment of UAV-based Laserscanning Data Including Time-Dependent Correction of Trajectory Errors](https://doi.org/10.14358/PERS.82.12.945). *Photogrammetric Engineering & Remote Sensing*, 82(12), 945–954.
 
 ## License
 
