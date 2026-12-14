@@ -134,10 +134,6 @@ FGKinCal was developed as part of a 2026 master’s thesis at the Institute of G
 2. **Static calibration** — Felix Esser, Gereon Tombrink, André Cornelißen, Lasse Klingbeil and Heiner Kuhlmann (2024). [System Calibration of a Field Phenotyping Robot with Multiple High-Precision Profile Laser Scanners](https://doi.org/10.1109/ICRA57147.2024.10610208). *IEEE International Conference on Robotics and Automation (ICRA)*, 8471–8477.
 3. **Spline trajectory correction** — Philipp Glira, Norbert Pfeifer and Gottfried Mandlburger (2016). [Rigorous Strip Adjustment of UAV-based Laserscanning Data Including Time-Dependent Correction of Trajectory Errors](https://doi.org/10.14358/PERS.82.12.945). *Photogrammetric Engineering & Remote Sensing*, 82(12), 945–954.
 
-## License
-
-See [LICENSE](LICENSE) for the software license.
-
 ## Acknowledgements
 
 This project builds upon KinScanCal, originally developed by
@@ -146,3 +142,10 @@ Felix Esser, Phillip Umbach, and Emili Sorsa.
 The continuous-time factor graph-based extrinsic calibration
 framework was developed by Zizhuo Zhang as part of his
 master's thesis at the University of Bonn.
+
+
+
+## License
+
+See [LICENSE](LICENSE) for the software license.
+
