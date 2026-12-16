@@ -58,6 +58,7 @@ working_space/
             │   └── LP_LMI_P151_230821_r.bin
             ├── 02_trajectory/
             │   └── TR_P151_230821_r.trj
+            |   └── TR_P151_230821_l.trj
             └── 03_calibration/
                 ├── system_config_lmi_l.xml
                 └── system_config_lmi_r.xml
